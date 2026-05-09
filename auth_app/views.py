@@ -102,7 +102,7 @@ def login_view(request):
                 if role == "PHARMACIST":
                     return redirect("pharmacy_app:prescription_list")
                 if role == "CASHIER":
-                    return redirect("billing_app:cashier_dashboard")
+                    return redirect("billing_app:invoice_list")
                 if role == "REGISTRATION":
                     return redirect("medical_app:registration_dashboard")
 

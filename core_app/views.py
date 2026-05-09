@@ -63,7 +63,7 @@ def home(request):
         if staff.role == "PHARMACIST":
             return redirect("pharmacy_app:prescription_list")
         if staff.role == "CASHIER":
-            return redirect("billing_app:cashier_dashboard")
+            return redirect("billing_app:invoice_list")
         if staff.role == "REGISTRATION":
             return redirect("medical_app:registration_dashboard")
 

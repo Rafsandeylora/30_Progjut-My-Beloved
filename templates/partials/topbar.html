@@ -65,8 +65,7 @@ Kalau user belum login, topbar menyisakan tombol "Sign In" di kanan.
                     <a href="{% url 'pharmacy_app:prescription_list' %}" {% if active_nav == 'dashboard' or active_nav == 'prescriptions' %}class="active"{% endif %}>Prescription Queue</a>
 
                 {% elif request.user.staff.role == 'CASHIER' %}
-                    <a href="{% url 'billing_app:cashier_dashboard' %}" {% if active_nav == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
-                    <a href="{% url 'billing_app:process_payment' %}" {% if active_nav == 'payment' %}class="active"{% endif %}>Payment Entry</a>
+                    <a href="{% url 'billing_app:invoice_list' %}" {% if active_nav == 'dashboard' or active_nav == 'invoice_list' %}class="active"{% endif %}>Daftar Tagihan</a>
                 {% endif %}
 
                 {% if request.user.is_superuser %}

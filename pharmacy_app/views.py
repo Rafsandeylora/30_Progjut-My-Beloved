@@ -30,9 +30,6 @@ def create_prescription(request, encounter_id):
     staff = _get_current_staff(request)
 
     if encounter.staff_id != staff.id:
-        # Dokter hanya boleh bikin resep untuk encounter miliknya sendiri.
-        # Redirect ke home + flash supaya pesan konsisten dengan role
-        # check lain dan kejadiannya tetap bisa dilacak lewat AuditLog.
         return deny_access(
             request,
             "Anda hanya boleh menulis resep untuk encounter milik sendiri.",
@@ -52,11 +49,14 @@ def create_prescription(request, encounter_id):
                     status=Prescription.RxStatus.CREATED,
                 )
 
-                for form in formset:
+                for idx, form in enumerate(formset, start=1):
                     data = form.cleaned_data
+                    # itemId di-generate otomatis: ITM-<encounter_short>-<urutan>
+                    # agar dokter tidak perlu hafal kode internal
+                    auto_item_id = f"ITM-{str(encounter.id)[:8].upper()}-{idx}"
                     PrescriptionItem.objects.create(
                         prescription=prescription,
-                        itemId=data["itemId"],
+                        itemId=auto_item_id,
                         medicineName=data["medicineName"],
                         dosage=data["dosage"],
                         quantity=data["quantity"],
@@ -66,7 +66,7 @@ def create_prescription(request, encounter_id):
                 sign_prescription(prescription)
 
             messages.success(
-                request, f"Prescription {prescription.id} created securely."
+                request, "Resep berhasil dibuat dan ditandatangani secara digital."
             )
             return redirect(
                 "pharmacy_app:prescription_detail",

@@ -35,9 +35,10 @@ def deny_access(request, reason=None):
     """
 
     if not request.user.is_authenticated:
-        # Anon -> login. Tidak pakai flash karena session anon lumrah
-        # dipakai di banyak tab sekaligus dan flash bisa leak konteks.
         return redirect("auth_app:login")
 
-    messages.error(request, reason or DEFAULT_DENIED_MESSAGE)
+    # Pakai warning (kuning) bukan error (merah) supaya tidak terkesan
+    # ada kesalahan fatal — ini cukup notifikasi bahwa halaman yang diminta
+    # tidak sesuai role, bukan error sistem.
+    messages.warning(request, reason or DEFAULT_DENIED_MESSAGE)
     return redirect("core_app:home")
